@@ -1,140 +1,310 @@
+
 <!DOCTYPE html>
 <html lang="id">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>NoveraaSite — Sistem Administrasi Toko</title>
+<title>NoveraaSite | Sistem Administrasi Toko</title>
 <style>
-:root{--bg:#f5f6f2;--panel:#fff;--ink:#202820;--muted:#778077;--line:#e8ece5;--green:#315b43;--green2:#e8f0e9;--gold:#d9a441;--red:#c65b50;--shadow:0 8px 28px rgba(30,50,35,.06)}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,Arial}
-button,input,select{font:inherit}button{cursor:pointer}.app{display:flex;min-height:100vh}.sidebar{width:245px;background:#203d2d;color:#fff;padding:26px 18px;display:flex;flex-direction:column;flex-shrink:0}.brand{display:flex;align-items:center;gap:11px;padding:0 9px 30px}.brandmark{width:38px;height:38px;border-radius:12px;background:#e8f0e9;color:#315b43;display:grid;place-items:center;font-weight:900;font-size:19px}.brand strong{font-size:17px;letter-spacing:.2px}.brand small{display:block;color:#b9c9bc;font-size:11px;margin-top:1px}.navlabel{font-size:10px;letter-spacing:1.5px;color:#9eb4a3;padding:10px 12px}.nav{display:grid;gap:6px}.nav button{border:0;background:transparent;color:#d7e2d9;text-align:left;padding:12px 13px;border-radius:10px;display:flex;gap:12px;align-items:center}.nav button.active,.nav button:hover{background:#355a42;color:#fff}.nav .ico{width:19px;text-align:center;font-size:16px}.sidebottom{margin-top:auto;padding:18px 10px 4px;color:#aebfb1;font-size:11px;line-height:1.7}.main{flex:1;min-width:0}.topbar{height:76px;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 34px;position:sticky;top:0;z-index:5}.crumb{color:var(--muted);font-size:12px}.topbar h2{margin:2px 0 0;font-size:19px}.user{display:flex;align-items:center;gap:10px;font-weight:650}.avatar{width:35px;height:35px;background:var(--green2);color:var(--green);border-radius:50%;display:grid;place-items:center;font-size:12px}.content{padding:30px 34px;max-width:1440px;margin:auto}.welcome{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:23px;gap:20px}.welcome h1{font-size:25px;margin:0 0 5px;letter-spacing:-.5px}.welcome p{margin:0;color:var(--muted)}.datepill{background:#fff;border:1px solid var(--line);padding:9px 13px;border-radius:10px;color:#687268;font-size:12px}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:20px}.card,.panel{background:var(--panel);border:1px solid var(--line);border-radius:15px;box-shadow:var(--shadow)}.stat{padding:19px}.stathead{display:flex;justify-content:space-between;color:var(--muted);font-size:12px}.staticon{width:33px;height:33px;border-radius:10px;background:var(--green2);display:grid;place-items:center;font-size:16px}.stat strong{display:block;font-size:23px;margin:13px 0 2px;letter-spacing:-.5px}.stat small{color:var(--muted);font-size:11px}.grid2{display:grid;grid-template-columns:1.35fr 1fr;gap:17px}.panel{padding:20px;margin-bottom:17px}.panelhead{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px;gap:10px}.panelhead h3{margin:0;font-size:15px}.panelhead p{margin:3px 0 0;color:var(--muted);font-size:11px}.btn{border:0;background:var(--green);color:#fff;padding:10px 14px;border-radius:9px;font-weight:650;font-size:12px}.btn:hover{background:#244832}.btn.light{background:var(--green2);color:var(--green)}.btn.danger{background:#faeeec;color:var(--red)}.btn.small{padding:7px 10px;font-size:11px}.tablewrap{overflow:auto}table{width:100%;border-collapse:collapse;white-space:nowrap}th{text-align:left;color:#8a938a;font-size:10px;font-weight:650;letter-spacing:.6px;text-transform:uppercase;padding:10px 9px;border-bottom:1px solid var(--line)}td{padding:13px 9px;border-bottom:1px solid #f0f2ee;font-size:12px}tr:last-child td{border-bottom:0}.product{display:flex;align-items:center;gap:10px}.prodicon{width:32px;height:32px;border-radius:9px;background:#f2f4ed;display:grid;place-items:center;font-size:16px}.product b{display:block;font-size:12px}.product small{color:var(--muted);font-size:10px}.badge{display:inline-block;padding:4px 8px;border-radius:20px;font-size:10px;background:var(--green2);color:var(--green)}.badge.low{background:#fff3df;color:#a46a14}.muted{color:var(--muted)}.activity{display:grid;gap:15px}.activityitem{display:flex;align-items:center;gap:11px}.activityico{width:34px;height:34px;border-radius:10px;background:#f0f4ef;display:grid;place-items:center}.activityitem div:nth-child(2){flex:1}.activityitem b{display:block;font-size:12px}.activityitem small{color:var(--muted);font-size:10px}.activityitem strong{font-size:12px}.page{display:none}.page.active{display:block}.toolbar{display:flex;gap:9px;align-items:center;flex-wrap:wrap;margin-bottom:15px}.search{border:1px solid var(--line);background:#fff;padding:10px 12px;border-radius:9px;min-width:220px;outline:none}.search:focus,input:focus,select:focus{border-color:#8eae96;box-shadow:0 0 0 3px #e8f0e9}.field{display:grid;gap:6px;margin-bottom:13px}.field label{font-size:11px;color:#687268;font-weight:650}.field input,.field select{width:100%;padding:11px 12px;border:1px solid var(--line);border-radius:9px;outline:none;background:#fff}.modalback{position:fixed;inset:0;background:#17251bb0;display:none;align-items:center;justify-content:center;padding:18px;z-index:20}.modalback.show{display:flex}.modal{background:#fff;border-radius:16px;width:min(440px,100%);padding:23px;box-shadow:0 20px 70px #0003}.modal h3{margin:0 0 17px}.modalactions{display:flex;justify-content:flex-end;gap:8px;margin-top:17px}.empty{text-align:center;padding:35px;color:var(--muted)}.reportcards{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.reportbox{padding:18px;border:1px solid var(--line);border-radius:12px}.reportbox span{color:var(--muted);font-size:11px}.reportbox strong{display:block;font-size:21px;margin-top:8px}.barrow{display:grid;grid-template-columns:90px 1fr 90px;gap:10px;align-items:center;margin:14px 0;font-size:11px}.barbg{height:9px;background:#edf1eb;border-radius:20px;overflow:hidden}.barfill{height:100%;background:#6c9274;border-radius:20px}.notice{background:#f4f7f1;border:1px solid #e4ebdf;border-radius:11px;padding:13px;color:#617063;font-size:11px;margin-top:15px}.mobilemenu{display:none}
-@media(max-width:900px){.sidebar{width:205px}.stats{grid-template-columns:repeat(2,1fr)}.content{padding:24px}.topbar{padding:0 24px}}
-@media(max-width:650px){.app{display:block}.sidebar{width:100%;padding:12px 14px;display:block}.brand{padding:0 4px 10px}.brandmark{width:32px;height:32px}.brand strong{font-size:15px}.navlabel,.sidebottom{display:none}.nav{display:flex;overflow:auto;gap:4px}.nav button{white-space:nowrap;padding:9px 10px;font-size:11px}.nav .ico{display:none}.topbar{height:60px;padding:0 17px}.topbar h2{font-size:16px}.content{padding:20px 15px}.welcome{align-items:flex-start;flex-direction:column}.welcome h1{font-size:22px}.stats{gap:9px}.stat{padding:13px}.stat strong{font-size:19px}.stathead{font-size:10px}.grid2{grid-template-columns:1fr}.panel{padding:15px}.reportcards{grid-template-columns:1fr}.search{min-width:100%;width:100%}.toolbar .btn{flex:1}}
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#f4f6f8;color:#263238}
+.sidebar{position:fixed;inset:0 auto 0 0;width:245px;background:#173c32;color:white;padding:25px 17px}
+.brand{font-size:23px;font-weight:bold;margin:5px 10px}
+.brand small{display:block;font-size:10px;font-weight:normal;margin-top:7px;letter-spacing:1px}
+.menu-title{font-size:10px;color:#a9c4b7;margin:35px 12px 12px}
+.nav{display:block;width:100%;padding:14px 13px;margin:5px 0;border:0;border-radius:9px;background:none;color:#dce9e2;text-align:left;font-size:14px;cursor:pointer}
+.nav.active,.nav:hover{background:#315c49;color:white}
+.main{margin-left:245px;padding:25px 30px}
+.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:28px}
+.top small{color:#718078}
+h1{font-size:25px;margin:5px 0}
+h2{font-size:19px}
+.user{background:white;border-radius:25px;padding:12px 18px;font-size:13px}
+.welcome{margin-bottom:24px}
+.welcome p{color:#78877f;font-size:14px}
+.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:15px;margin-bottom:22px}
+.card,.panel{background:white;border-radius:15px;padding:20px;box-shadow:0 3px 15px #1b38200b}
+.card small{color:#718078}
+.number{font-size:25px;font-weight:bold;margin-top:15px}
+.panel{margin-bottom:20px}
+.panel-head{display:flex;justify-content:space-between;align-items:center;gap:10px}
+table{width:100%;border-collapse:collapse;margin-top:15px;font-size:13px}
+th,td{text-align:left;padding:13px 9px;border-bottom:1px solid #edf0ed}
+th{color:#718078;font-size:11px}
+button{cursor:pointer}
+.btn{background:#245640;color:white;border:0;border-radius:8px;padding:11px 15px;font-weight:bold}
+.btn:hover{background:#173c32}
+.btn-light{background:#edf4ef;color:#245640;border:0;border-radius:8px;padding:10px 14px}
+input,select{padding:11px;border:1px solid #dce4df;border-radius:8px;width:100%;margin:6px 0 14px;font:inherit}
+label{font-size:13px;font-weight:bold}
+.page{display:none}
+.page.active{display:block}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.badge{background:#e7f4eb;color:#267143;padding:5px 9px;border-radius:20px;font-size:11px}
+.empty{text-align:center;color:#89958e;padding:30px}
+.actions{display:flex;gap:7px;flex-wrap:wrap}
+.delete{background:#fff0ef;color:#bd433d;border:0;border-radius:7px;padding:7px}
+.total{font-size:25px;font-weight:bold;color:#245640;margin:10px 0}
+footer{color:#8b9891;text-align:center;font-size:11px;padding:20px}
+@media(max-width:850px){
+.sidebar{width:190px}
+.main{margin-left:190px;padding:20px}
+.cards{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:600px){
+.sidebar{position:relative;width:100%;padding:15px}
+.brand{font-size:20px}
+.menu-title{margin:15px 10px 5px}
+nav{display:grid;grid-template-columns:repeat(3,1fr);gap:3px}
+.nav{font-size:11px;padding:10px 5px;text-align:center}
+.main{margin:0;padding:15px}
+.cards{gap:9px}
+.card{padding:13px}
+.number{font-size:19px}
+.form-grid{grid-template-columns:1fr}
+.top{margin-bottom:20px}
+table{min-width:480px}
+.table-wrap{overflow-x:auto}
+}
 </style>
 </head>
 <body>
-<div class="app">
+
 <aside class="sidebar">
-  <div class="brand"><div class="brandmark">N</div><div><strong>NoveraaSite</strong><small>SISTEM ADMINISTRASI TOKO</small></div></div>
-  <div class="navlabel">MENU UTAMA</div>
-  <nav class="nav">
-    <button class="active" data-page="dashboard"><span class="ico">▦</span>Dashboard</button>
-    <button data-page="products"><span class="ico">▤</span>Data Barang</button>
-    <button data-page="sales"><span class="ico">↗</span>Penjualan</button>
-    <button data-page="expenses"><span class="ico">↘</span>Pengeluaran</button>
-    <button data-page="reports"><span class="ico">▥</span>Laporan</button>
-  </nav>
-  <div class="sidebottom">NoveraaSite · Solusi administrasi digital untuk usaha.<br>Versi demo 1.0</div>
+ <div class="brand">NoveraaSite
+  <small>SISTEM ADMINISTRASI TOKO</small>
+ </div>
+ <div class="menu-title">MENU UTAMA</div>
+ <nav>
+  <button class="nav active" onclick="showPage('dashboard',this)">▦ Dashboard</button>
+  <button class="nav" onclick="showPage('barang',this)">▤ Data Barang</button>
+  <button class="nav" onclick="showPage('penjualan',this)">↗ Penjualan</button>
+  <button class="nav" onclick="showPage('pengeluaran',this)">↘ Pengeluaran</button>
+  <button class="nav" onclick="showPage('laporan',this)">▥ Laporan</button>
+ </nav>
+ <footer>NoveraaSite © 2026<br>Solusi administrasi digital</footer>
 </aside>
+
 <main class="main">
-<header class="topbar"><div><div class="crumb">NOVERAA POS / <span id="crumb">DASHBOARD</span></div><h2 id="pageTitle">Dashboard</h2></div><div class="user"><div class="avatar">AD</div><span>Admin Toko</span></div></header>
-<div class="content">
-<section class="page active" id="dashboard">
-  <div class="welcome"><div><h1>Selamat datang, Admin! 👋</h1><p>Ini ringkasan aktivitas toko kamu hari ini.</p></div><div class="datepill" id="today"></div></div>
-  <div class="stats">
-    <div class="card stat"><div class="stathead">Total Produk <span class="staticon">📦</span></div><strong id="statProducts">0</strong><small>Jenis barang terdaftar</small></div>
-    <div class="card stat"><div class="stathead">Penjualan Hari Ini <span class="staticon">🛒</span></div><strong id="statSales">Rp0</strong><small id="salesCount">0 transaksi</small></div>
-    <div class="card stat"><div class="stathead">Total Stok <span class="staticon">🏷️</span></div><strong id="statStock">0</strong><small>Jumlah seluruh unit barang</small></div>
-    <div class="card stat"><div class="stathead">Pengeluaran Hari Ini <span class="staticon">💸</span></div><strong id="statExpenses">Rp0</strong><small>Biaya operasional tercatat</small></div>
+ <div class="top">
+  <div><small>NOVERAASITE / ADMINISTRASI</small><h1 id="heading">Dashboard</h1></div>
+  <div class="user">👤 Admin Toko</div>
+ </div>
+
+ <section class="page active" id="dashboard">
+  <div class="welcome">
+   <h2>Selamat datang! 👋</h2>
+   <p>Kelola aktivitas dan administrasi tokomu dengan lebih mudah.</p>
   </div>
-  <div class="grid2">
-    <div class="panel"><div class="panelhead"><div><h3>Barang dengan stok menipis</h3><p>Periksa barang yang perlu segera ditambah.</p></div><button class="btn light small" onclick="go('products')">Lihat semua</button></div><div class="tablewrap"><table><thead><tr><th>Nama Barang</th><th>Stok</th><th>Status</th></tr></thead><tbody id="lowStock"></tbody></table></div></div>
-    <div class="panel"><div class="panelhead"><div><h3>Aktivitas terbaru</h3><p>Catatan transaksi dan pengeluaran.</p></div></div><div class="activity" id="activity"></div></div>
+  <div class="cards">
+   <div class="card"><small>Total Produk</small><div class="number" id="totalProduk">0</div><small>Jenis barang</small></div>
+   <div class="card"><small>Total Penjualan</small><div class="number" id="totalJual">Rp0</div><small>Akumulasi transaksi</small></div>
+   <div class="card"><small>Total Stok</small><div class="number" id="totalStok">0</div><small>Unit barang</small></div>
+   <div class="card"><small>Pengeluaran</small><div class="number" id="totalKeluar">Rp0</div><small>Akumulasi biaya</small></div>
   </div>
-  <div class="notice">💡 <b>Mode demo:</b> Data contoh bisa kamu ubah dan akan tersimpan di browser/perangkat ini. Gunakan tombol reset demo di bagian Laporan untuk mengembalikan data awal.</div>
-</section>
-<section class="page" id="products">
-  <div class="welcome"><div><h1>Data Barang</h1><p>Kelola daftar produk dan pantau jumlah stok toko.</p></div><button class="btn" onclick="openProduct()">＋ Tambah Barang</button></div>
-  <div class="toolbar"><input class="search" id="productSearch" placeholder="Cari nama atau kategori barang..." oninput="renderProducts()"></div>
-  <div class="panel"><div class="tablewrap"><table><thead><tr><th>Nama Barang</th><th>Kategori</th><th>Harga Beli</th><th>Harga Jual</th><th>Stok</th><th>Status</th><th>Aksi</th></tr></thead><tbody id="productsBody"></tbody></table></div></div>
-</section>
-<section class="page" id="sales">
-  <div class="welcome"><div><h1>Penjualan</h1><p>Catat transaksi pembelian pelanggan.</p></div><button class="btn" onclick="openSale()">＋ Catat Penjualan</button></div>
-  <div class="reportcards" style="margin-bottom:16px"><div class="card reportbox"><span>Total transaksi</span><strong id="salesTotalCount">0</strong></div><div class="card reportbox"><span>Total omzet</span><strong id="salesTotalValue">Rp0</strong></div><div class="card reportbox"><span>Estimasi laba kotor</span><strong id="salesProfit">Rp0</strong></div></div>
-  <div class="panel"><div class="panelhead"><h3>Riwayat penjualan</h3></div><div class="tablewrap"><table><thead><tr><th>Tanggal</th><th>Barang</th><th>Jumlah</th><th>Total</th><th>Estimasi laba</th></tr></thead><tbody id="salesBody"></tbody></table></div></div>
-</section>
-<section class="page" id="expenses">
-  <div class="welcome"><div><h1>Pengeluaran</h1><p>Catat biaya operasional dan kebutuhan toko.</p></div><button class="btn" onclick="openExpense()">＋ Tambah Pengeluaran</button></div>
-  <div class="panel"><div class="panelhead"><h3>Riwayat pengeluaran</h3></div><div class="tablewrap"><table><thead><tr><th>Tanggal</th><th>Keterangan</th><th>Kategori</th><th>Jumlah</th></tr></thead><tbody id="expensesBody"></tbody></table></div></div>
-</section>
-<section class="page" id="reports">
-  <div class="welcome"><div><h1>Laporan Toko</h1><p>Ringkasan penjualan, biaya, dan keuntungan.</p></div><button class="btn light" onclick="exportCSV()">⇩ Unduh laporan CSV</button></div>
-  <div class="reportcards">
-    <div class="card reportbox"><span>Total omzet penjualan</span><strong id="reportRevenue">Rp0</strong></div>
-    <div class="card reportbox"><span>Estimasi laba kotor</span><strong id="reportGross">Rp0</strong></div>
-    <div class="card reportbox"><span>Total pengeluaran</span><strong id="reportExpense">Rp0</strong></div>
+  <div class="panel">
+   <div class="panel-head"><h2>Barang dengan stok menipis</h2><button class="btn-light" onclick="showPage('barang')">Lihat barang</button></div>
+   <div class="table-wrap"><table><thead><tr><th>Nama Barang</th><th>Stok</th><th>Harga</th></tr></thead><tbody id="stokRendah"></tbody></table></div>
   </div>
-  <div class="panel" style="margin-top:17px"><div class="panelhead"><div><h3>Ringkasan keuangan</h3><p>Perhitungan berdasarkan seluruh transaksi yang tercatat.</p></div></div><div id="reportBars"></div><div class="notice">Estimasi laba kotor = omzet penjualan dikurangi harga beli barang yang terjual. Angka ini belum memperhitungkan seluruh biaya lain dan bukan laporan akuntansi resmi.</div></div>
-  <div class="panel"><div class="panelhead"><div><h3>Pengaturan demo</h3><p>Kembalikan aplikasi ke data contoh awal.</p></div><button class="btn danger" onclick="resetDemo()">Reset data demo</button></div></div>
-</section>
-</div></main></div>
-<div class="modalback" id="modalback" onclick="if(event.target===this)closeModal()"><div class="modal"><h3 id="modalTitle">Form</h3><div id="modalBody"></div><div class="modalactions"><button class="btn light" onclick="closeModal()">Batal</button><button class="btn" id="modalSave">Simpan</button></div></div></div>
+  <div class="panel">
+   <h2>Aktivitas terbaru</h2>
+   <div id="aktivitas" class="empty">Belum ada aktivitas.</div>
+  </div>
+ </section>
+
+ <section class="page" id="barang">
+  <div class="panel">
+   <div class="panel-head"><h2>Data Barang</h2><button class="btn" onclick="openForm('formBarang')">+ Tambah Barang</button></div>
+   <div id="formBarang" style="display:none">
+    <h3>Tambah barang baru</h3>
+    <form onsubmit="addBarang(event)">
+     <label>Nama Barang</label><input id="namaBarang" required placeholder="Contoh: Beras 5kg">
+     <div class="form-grid">
+      <div><label>Kategori</label><input id="kategori" placeholder="Sembako"></div>
+      <div><label>Jumlah Stok</label><input id="stok" type="number" min="0" required></div>
+      <div><label>Harga Beli</label><input id="modal" type="number" min="0" required></div>
+      <div><label>Harga Jual</label><input id="harga" type="number" min="0" required></div>
+     </div>
+     <button class="btn">Simpan Barang</button>
+     <button type="button" class="btn-light" onclick="closeForm('formBarang')">Batal</button>
+    </form>
+   </div>
+   <div class="table-wrap"><table>
+    <thead><tr><th>Nama Barang</th><th>Kategori</th><th>Stok</th><th>Harga Jual</th><th>Status</th><th>Aksi</th></tr></thead>
+    <tbody id="daftarBarang"></tbody>
+   </table></div>
+  </div>
+ </section>
+
+ <section class="page" id="penjualan">
+  <div class="panel">
+   <h2>Catat Penjualan</h2>
+   <form onsubmit="addPenjualan(event)">
+    <label>Pilih Barang</label><select id="pilihBarang" required></select>
+    <div class="form-grid">
+     <div><label>Jumlah Terjual</label><input id="jumlahJual" type="number" min="1" required></div>
+     <div><label>Tanggal</label><input id="tanggalJual" type="date" required></div>
+    </div>
+    <button class="btn">Simpan Penjualan</button>
+   </form>
+  </div>
+  <div class="panel">
+   <h2>Riwayat Penjualan</h2>
+   <div class="table-wrap"><table>
+    <thead><tr><th>Tanggal</th><th>Barang</th><th>Jumlah</th><th>Total</th></tr></thead>
+    <tbody id="riwayatJual"></tbody>
+   </table></div>
+  </div>
+ </section>
+
+ <section class="page" id="pengeluaran">
+  <div class="panel">
+   <h2>Catat Pengeluaran</h2>
+   <form onsubmit="addPengeluaran(event)">
+    <label>Keterangan</label><input id="keterangan" required placeholder="Contoh: Biaya listrik">
+    <div class="form-grid">
+     <div><label>Nominal (Rp)</label><input id="nominal" type="number" min="1" required></div>
+     <div><label>Tanggal</label><input id="tanggalKeluar" type="date" required></div>
+    </div>
+    <button class="btn">Simpan Pengeluaran</button>
+   </form>
+  </div>
+  <div class="panel">
+   <h2>Riwayat Pengeluaran</h2>
+   <div class="table-wrap"><table>
+    <thead><tr><th>Tanggal</th><th>Keterangan</th><th>Nominal</th></tr></thead>
+    <tbody id="riwayatKeluar"></tbody>
+   </table></div>
+  </div>
+ </section>
+
+ <section class="page" id="laporan">
+  <div class="panel">
+   <h2>Ringkasan Keuangan</h2>
+   <p>Total Penjualan</p><div class="total" id="lapJual">Rp0</div>
+   <p>Total Pengeluaran</p><div class="total" id="lapKeluar">Rp0</div>
+   <hr>
+   <p>Selisih Penjualan dan Pengeluaran</p>
+   <div class="total" id="selisih">Rp0</div>
+   <p><small>Catatan: Selisih ini bukan laba bersih karena belum memperhitungkan modal barang.</small></p>
+   <button class="btn" onclick="exportData()">Unduh Laporan CSV</button>
+  </div>
+ </section>
+</main>
+
 <script>
-const seed={
- products:[
- {id:1,name:"Indomie Goreng",cat:"Makanan instan",buy:2500,price:3000,stock:48,icon:"🍜"},
- {id:2,name:"Minyak Goreng 1L",cat:"Sembako",buy:15500,price:18000,stock:6,icon:"🛢️"},
- {id:3,name:"Gula Pasir 1kg",cat:"Sembako",buy:14500,price:17000,stock:18,icon:"🍚"},
- {id:4,name:"Air Mineral 600ml",cat:"Minuman",buy:2500,price:4000,stock:32,icon:"💧"},
- {id:5,name:"Telur 1kg",cat:"Sembako",buy:26000,price:29000,stock:4,icon:"🥚"},
- {id:6,name:"Sabun Mandi",cat:"Kebutuhan rumah",buy:3500,price:5000,stock:21,icon:"🧼"}
- ],
- sales:[
- {id:1,date:new Date().toISOString(),product:"Indomie Goreng",qty:3,total:9000,profit:1500},
- {id:2,date:new Date().toISOString(),product:"Air Mineral 600ml",qty:2,total:8000,profit:3000},
- {id:3,date:new Date(Date.now()-86400000).toISOString(),product:"Gula Pasir 1kg",qty:1,total:17000,profit:2500}
- ],
- expenses:[{id:1,date:new Date().toISOString(),desc:"Plastik kemasan",cat:"Perlengkapan",amount:15000},{id:2,date:new Date(Date.now()-86400000).toISOString(),desc:"Ongkos kirim barang",cat:"Transportasi",amount:10000}]
-};
-let db=load();
-function load(){try{return JSON.parse(localStorage.getItem("noveraa_pos_data"))||structuredClone(seed)}catch(e){return JSON.parse(JSON.stringify(seed))}}
-function save(){localStorage.setItem("noveraa_pos_data",JSON.stringify(db));renderAll()}
-const rupiah=n=>"Rp"+Number(n||0).toLocaleString("id-ID");
-const todayKey=()=>new Date().toDateString();
-const isToday=d=>new Date(d).toDateString()===todayKey();
-const dateFmt=d=>new Date(d).toLocaleDateString("id-ID",{day:"2-digit",month:"short",year:"numeric"});
-document.getElementById("today").textContent=new Date().toLocaleDateString("id-ID",{weekday:"long",day:"numeric",month:"long",year:"numeric"});
-const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-function go(page){document.querySelectorAll(".page").forEach(x=>x.classList.toggle("active",x.id===page));document.querySelectorAll(".nav button").forEach(x=>x.classList.toggle("active",x.dataset.page===page));let title={dashboard:"Dashboard",products:"Data Barang",sales:"Penjualan",expenses:"Pengeluaran",reports:"Laporan"}[page];document.getElementById("pageTitle").textContent=title;document.getElementById("crumb").textContent=title.toUpperCase();renderAll()}
-document.querySelectorAll(".nav button").forEach(b=>b.addEventListener("click",()=>go(b.dataset.page)));
-function renderAll(){renderDashboard();renderProducts();renderSales();renderExpenses();renderReports()}
-function renderDashboard(){
- const daySales=db.sales.filter(s=>isToday(s.date)),dayExp=db.expenses.filter(e=>isToday(e.date));
- document.getElementById("statProducts").textContent=db.products.length;
- document.getElementById("statSales").textContent=rupiah(daySales.reduce((a,s)=>a+s.total,0));
- document.getElementById("salesCount").textContent=daySales.length+" transaksi";
- document.getElementById("statStock").textContent=db.products.reduce((a,p)=>a+p.stock,0).toLocaleString("id-ID");
- document.getElementById("statExpenses").textContent=rupiah(dayExp.reduce((a,e)=>a+e.amount,0));
- let low=db.products.filter(p=>p.stock<=7);
- document.getElementById("lowStock").innerHTML=low.length?low.map(p=>`<tr><td><div class="product"><span class="prodicon">${p.icon||"📦"}</span><b>${esc(p.name)}</b></div></td><td>${p.stock}</td><td><span class="badge low">Menipis</span></td></tr>`).join(""):'<tr><td colspan="3" class="empty">Semua stok masih aman ✨</td></tr>';
- let acts=[...db.sales.map(s=>({date:s.date,title:"Penjualan "+s.product,sub:s.qty+" barang terjual",value:"+"+rupiah(s.total),ico:"🛒"})),...db.expenses.map(e=>({date:e.date,title:e.desc,sub:"Pengeluaran · "+e.cat,value:"-"+rupiah(e.amount),ico:"💸"}))].sort((a,b)=>new Date(b.date)-new Date(a.date)).slice(0,5);
- document.getElementById("activity").innerHTML=acts.length?acts.map(a=>`<div class="activityitem"><div class="activityico">${a.ico}</div><div><b>${esc(a.title)}</b><small>${esc(a.sub)} · ${dateFmt(a.date)}</small></div><strong>${a.value}</strong></div>`).join(""):'<div class="empty">Belum ada aktivitas.</div>';
+let barang=JSON.parse(localStorage.getItem('ns_barang')||'[]');
+let jual=JSON.parse(localStorage.getItem('ns_jual')||'[]');
+let keluar=JSON.parse(localStorage.getItem('ns_keluar')||'[]');
+
+const rupiah=n=>'Rp'+Number(n).toLocaleString('id-ID');
+const today=()=>new Date().toISOString().slice(0,10);
+
+function save(){
+ localStorage.setItem('ns_barang',JSON.stringify(barang));
+ localStorage.setItem('ns_jual',JSON.stringify(jual));
+ localStorage.setItem('ns_keluar',JSON.stringify(keluar));
+ render();
 }
-function renderProducts(){let q=(document.getElementById("productSearch")?.value||"").toLowerCase();let arr=db.products.filter(p=>(p.name+" "+p.cat).toLowerCase().includes(q));document.getElementById("productsBody").innerHTML=arr.length?arr.map(p=>`<tr><td><div class="product"><span class="prodicon">${p.icon||"📦"}</span><div><b>${esc(p.name)}</b><small>Kode: BRG-${String(p.id).padStart(3,"0")}</small></div></div></td><td>${esc(p.cat)}</td><td>${rupiah(p.buy)}</td><td><b>${rupiah(p.price)}</b></td><td>${p.stock}</td><td><span class="badge ${p.stock<=7?"low":""}">${p.stock<=7?"Menipis":"Tersedia"}</span></td><td><button class="btn light small" onclick="openProduct(${p.id})">Edit</button> <button class="btn danger small" onclick="deleteProduct(${p.id})">Hapus</button></td></tr>`).join(""):'<tr><td colspan="7" class="empty">Barang tidak ditemukan.</td></tr>'}
-function renderSales(){let total=db.sales.reduce((a,s)=>a+s.total,0),profit=db.sales.reduce((a,s)=>a+s.profit,0);document.getElementById("salesTotalCount").textContent=db.sales.length;document.getElementById("salesTotalValue").textContent=rupiah(total);document.getElementById("salesProfit").textContent=rupiah(profit);document.getElementById("salesBody").innerHTML=db.sales.length?[...db.sales].sort((a,b)=>new Date(b.date)-new Date(a.date)).map(s=>`<tr><td>${dateFmt(s.date)}</td><td>${esc(s.product)}</td><td>${s.qty}</td><td><b>${rupiah(s.total)}</b></td><td>${rupiah(s.profit)}</td></tr>`).join(""):'<tr><td colspan="5" class="empty">Belum ada penjualan.</td></tr>'}
-function renderExpenses(){document.getElementById("expensesBody").innerHTML=db.expenses.length?[...db.expenses].sort((a,b)=>new Date(b.date)-new Date(a.date)).map(e=>`<tr><td>${dateFmt(e.date)}</td><td><b>${esc(e.desc)}</b></td><td>${esc(e.cat)}</td><td><b>${rupiah(e.amount)}</b></td></tr>`).join(""):'<tr><td colspan="4" class="empty">Belum ada pengeluaran.</td></tr>'}
-function renderReports(){let rev=db.sales.reduce((a,s)=>a+s.total,0),gross=db.sales.reduce((a,s)=>a+s.profit,0),exp=db.expenses.reduce((a,e)=>a+e.amount,0);document.getElementById("reportRevenue").textContent=rupiah(rev);document.getElementById("reportGross").textContent=rupiah(gross);document.getElementById("reportExpense").textContent=rupiah(exp);let max=Math.max(rev,gross,exp,1);document.getElementById("reportBars").innerHTML=[["Omzet penjualan",rev],["Laba kotor",gross],["Pengeluaran",exp]].map(([n,v])=>`<div class="barrow"><span>${n}</span><div class="barbg"><div class="barfill" style="width:${v/max*100}%"></div></div><b style="text-align:right">${rupiah(v)}</b></div>`).join("")}
-const modal=document.getElementById("modalback");
-function showModal(title,body,saveFn){document.getElementById("modalTitle").textContent=title;document.getElementById("modalBody").innerHTML=body;document.getElementById("modalSave").onclick=saveFn;modal.classList.add("show")}
-function closeModal(){modal.classList.remove("show")}
-function openProduct(id){let p=db.products.find(x=>x.id===id);showModal(id?"Edit Barang":"Tambah Barang",`
-<div class="field"><label>Nama barang</label><input id="fName" placeholder="Contoh: Beras 5kg" value="${p?esc(p.name):""}"></div>
-<div class="field"><label>Kategori</label><input id="fCat" placeholder="Contoh: Sembako" value="${p?esc(p.cat):""}"></div>
-<div class="field"><label>Harga beli (Rp)</label><input id="fBuy" type="number" min="0" value="${p?p.buy:""}"></div>
-<div class="field"><label>Harga jual (Rp)</label><input id="fPrice" type="number" min="0" value="${p?p.price:""}"></div>
-<div class="field"><label>Jumlah stok</label><input id="fStock" type="number" min="0" value="${p?p.stock:""}"></div>`,()=>{let name=document.getElementById("fName").value.trim(),cat=document.getElementById("fCat").value.trim(),buy=+document.getElementById("fBuy").value,price=+document.getElementById("fPrice").value,stock=+document.getElementById("fStock").value;if(!name||!cat||buy<0||price<=0||stock<0||!Number.isFinite(buy+price+stock)){alert("Lengkapi data dengan benar.");return}if(p)Object.assign(p,{name,cat,buy,price,stock});else db.products.push({id:Date.now(),name,cat,buy,price,stock,icon:"📦"});closeModal();save()})}
-function deleteProduct(id){if(confirm("Hapus barang ini?")){db.products=db.products.filter(p=>p.id!==id);save()}}
-function openSale(){if(!db.products.length){alert("Tambahkan barang terlebih dahulu.");return}showModal("Catat Penjualan",`
-<div class="field"><label>Pilih barang</label><select id="sProduct">${db.products.map(p=>`<option value="${p.id}">${esc(p.name)} — stok ${p.stock} (${rupiah(p.price)})</option>`).join("")}</select></div>
-<div class="field"><label>Jumlah terjual</label><input id="sQty" type="number" min="1" value="1"></div>
-<div class="notice" id="saleHint">Stok akan otomatis berkurang setelah transaksi disimpan.</div>`,()=>{let p=db.products.find(x=>x.id==document.getElementById("sProduct").value),qty=+document.getElementById("sQty").value;if(!p||qty<1||qty>p.stock){alert("Jumlah tidak valid atau stok tidak mencukupi.");return}let total=p.price*qty,profit=(p.price-p.buy)*qty;p.stock-=qty;db.sales.push({id:Date.now(),date:new Date().toISOString(),product:p.name,qty,total,profit});closeModal();save()})}
-function openExpense(){showModal("Tambah Pengeluaran",`
-<div class="field"><label>Keterangan</label><input id="eDesc" placeholder="Contoh: Beli kantong plastik"></div>
-<div class="field"><label>Kategori</label><select id="eCat"><option>Perlengkapan</option><option>Transportasi</option><option>Listrik & air</option><option>Lainnya</option></select></div>
-<div class="field"><label>Jumlah (Rp)</label><input id="eAmount" type="number" min="1" placeholder="Contoh: 25000"></div>`,()=>{let desc=document.getElementById("eDesc").value.trim(),cat=document.getElementById("eCat").value,amount=+document.getElementById("eAmount").value;if(!desc||amount<=0){alert("Lengkapi keterangan dan jumlah pengeluaran.");return}db.expenses.push({id:Date.now(),date:new Date().toISOString(),desc,cat,amount});closeModal();save()})}
-function exportCSV(){let rows=[["Jenis","Tanggal","Keterangan","Jumlah","Detail"],...db.sales.map(s=>["Penjualan",dateFmt(s.date),s.product,s.total,`Qty ${s.qty}; laba ${s.profit}`]),...db.expenses.map(e=>["Pengeluaran",dateFmt(e.date),e.desc,e.amount,e.cat])];let csv=rows.map(r=>r.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(",")).join("\n");let a=document.createElement("a");a.href=URL.createObjectURL(new Blob(["\ufeff"+csv],{type:"text/csv;charset=utf-8"}));a.download="laporan-noveraa-pos.csv";a.click();URL.revokeObjectURL(a.href)}
-function resetDemo(){if(confirm("Semua perubahan di browser ini akan dihapus dan data contoh dikembalikan. Lanjutkan?")){db=JSON.parse(JSON.stringify(seed));save()}}
-renderAll();
+function showPage(id,btn){
+ document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+ document.getElementById(id).classList.add('active');
+ document.querySelectorAll('.nav').forEach(n=>n.classList.remove('active'));
+ if(btn)btn.classList.add('active');
+ document.getElementById('heading').textContent={
+ dashboard:'Dashboard',barang:'Data Barang',penjualan:'Penjualan',
+ pengeluaran:'Pengeluaran',laporan:'Laporan'
+ }[id];
+ render();
+}
+function openForm(id){document.getElementById(id).style.display='block'}
+function closeForm(id){document.getElementById(id).style.display='none'}
+
+function addBarang(e){
+ e.preventDefault();
+ barang.push({
+ id:Date.now(),nama:namaBarang.value,kategori:kategori.value,
+ stok:Number(stok.value),modal:Number(modal.value),harga:Number(harga.value)
+ });
+ e.target.reset();closeForm('formBarang');save();
+ alert('Barang berhasil ditambahkan!');
+}
+function hapusBarang(id){
+ if(confirm('Hapus barang ini?')){
+ barang=barang.filter(b=>b.id!==id);save();
+ }
+}
+function addPenjualan(e){
+ e.preventDefault();
+ let b=barang.find(x=>x.id==pilihBarang.value);
+ let j=Number(jumlahJual.value);
+ if(!b||j>b.stok){alert('Stok barang tidak mencukupi!');return}
+ b.stok-=j;
+ jual.unshift({tanggal:tanggalJual.value,nama:b.nama,jumlah:j,total:j*b.harga});
+ e.target.reset();tanggalJual.value=today();save();
+ alert('Penjualan berhasil dicatat!');
+}
+function addPengeluaran(e){
+ e.preventDefault();
+ keluar.unshift({
+ tanggal:tanggalKeluar.value,
+ ket:keterangan.value,
+ nominal:Number(nominal.value)
+ });
+ e.target.reset();tanggalKeluar.value=today();save();
+ alert('Pengeluaran berhasil dicatat!');
+}
+function render(){
+ let totalJual=jual.reduce((a,x)=>a+x.total,0);
+ let totalKeluar=keluar.reduce((a,x)=>a+x.nominal,0);
+ document.getElementById('totalProduk').textContent=barang.length;
+ document.getElementById('totalJual').textContent=rupiah(totalJual);
+ document.getElementById('totalStok').textContent=barang.reduce((a,x)=>a+x.stok,0);
+ document.getElementById('totalKeluar').textContent=rupiah(totalKeluar);
+ document.getElementById('daftarBarang').innerHTML=barang.map(b=>`
+ <tr><td>${esc(b.nama)}</td><td>${esc(b.kategori)}</td><td>${b.stok}</td>
+ <td>${rupiah(b.harga)}</td><td><span class="badge">${b.stok<=5?'Menipis':'Tersedia'}</span></td>
+ <td><button class="delete" onclick="hapusBarang(${b.id})">Hapus</button></td></tr>
+ `).join('')||'<tr><td colspan="6" class="empty">Belum ada barang. Tambahkan barang pertama.</td></tr>';
+ document.getElementById('stokRendah').innerHTML=barang.filter(b=>b.stok<=5).map(b=>`
+ <tr><td>${esc(b.nama)}</td><td>${b.stok}</td><td>${rupiah(b.harga)}</td></tr>
+ `).join('')||'<tr><td colspan="3" class="empty">Belum ada stok menipis.</td></tr>';
+ document.getElementById('pilihBarang').innerHTML=barang.map(b=>
+ `<option value="${b.id}">${esc(b.nama)} (stok: ${b.stok})</option>`
+ ).join('')||'<option value="">Tambahkan barang terlebih dahulu</option>';
+ document.getElementById('riwayatJual').innerHTML=jual.map(x=>`
+ <tr><td>${x.tanggal}</td><td>${esc(x.nama)}</td><td>${x.jumlah}</td><td>${rupiah(x.total)}</td></tr>
+ `).join('')||'<tr><td colspan="4" class="empty">Belum ada penjualan.</td></tr>';
+ document.getElementById('riwayatKeluar').innerHTML=keluar.map(x=>`
+ <tr><td>${x.tanggal}</td><td>${esc(x.ket)}</td><td>${rupiah(x.nominal)}</td></tr>
+ `).join('')||'<tr><td colspan="3" class="empty">Belum ada pengeluaran.</td></tr>';
+ document.getElementById('lapJual').textContent=rupiah(totalJual);
+ document.getElementById('lapKeluar').textContent=rupiah(totalKeluar);
+ document.getElementById('selisih').textContent=rupiah(totalJual-totalKeluar);
+ let recent=[
+ ...jual.map(x=>({tanggal:x.tanggal,teks:'Penjualan '+x.nama,nilai:rupiah(x.total)})),
+ ...keluar.map(x=>({tanggal:x.tanggal,teks:'Pengeluaran '+x.ket,nilai:rupiah(x.nominal)}))
+ ].sort((a,b)=>b.tanggal.localeCompare(a.tanggal)).slice(0,5);
+ document.getElementById('aktivitas').innerHTML=recent.map(x=>
+ `<p>• ${esc(x.teks)} — ${x.tanggal} — ${x.nilai}</p>`
+ ).join('')||'Belum ada aktivitas.';
+}
+function esc(s){
+ return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+function exportData(){
+ let rows=[['Tanggal','Jenis','Keterangan','Jumlah']];
+ jual.forEach(x=>rows.push([x.tanggal,'Penjualan',x.nama,x.total]));
+ keluar.forEach(x=>rows.push([x.tanggal,'Pengeluaran',x.ket,x.nominal]));
+ let csv=rows.map(r=>r.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(',')).join('\n');
+ let a=document.createElement('a');
+ a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));
+ a.download='laporan-noveraasite.csv';a.click();
+ URL.revokeObjectURL(a.href);
+}
+tanggalJual.value=today();
+tanggalKeluar.value=today();
+render();
 </script>
 </body>
 </html>
