@@ -306,5 +306,20 @@ tanggalJual.value=today();
 tanggalKeluar.value=today();
 render();
 </script>
+ 
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<script>
+const SUPABASE_URL = https://xwcodrhdkfewxvnsavfm.supabase.co/rest/v1/
+const SUPABASE_KEY = sb_publishable_90nnsm3pRN-oRHcOXC1FAg_DqMlaNRi
+
+const supabaseClient = window.supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_KEY
+);
+
+console.log("NoveraaSite terhubung ke Supabase!");
+</script>
+
 </body>
 </html>
